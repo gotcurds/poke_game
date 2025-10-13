@@ -100,20 +100,19 @@ class PokémonGame:
         poke_dict = get_pokemon(random_id)
         if poke_dict:
             print(f"You have encountered a {poke_dict['name']}!")
-            if poke_dict:
-                choice = input(f"What would you like to do? 1.) Try to catch or 2.) Flee \n")
-                if choice == 1:
-                    catch_chance = 25
-                    if has_chance(catch_chance):
-                        print("You got a great catch! The Pokémon joined your team!")
-                        pokemon = Pokémon(**poke_dict)
-                        self.player.add_pokemon(pokemon)
-                        for attribute, value in poke_dict.items():
-                            print(f"{attribute.replace('_', ' ').title()}: {value}")
-                    else:
-                        print("The Pokemon ran away.")           
-                elif choice == 2:
-                    print("You have chosen the cowards choice.")    
+            choice = input(f"What would you like to do? 1.) Try to catch or 2.) Flee \n")
+            if choice == "1":
+                catch_chance = 25
+                if has_chance(catch_chance):
+                    print("You got a great catch! The Pokémon joined your team!")
+                    pokemon = Pokémon(**poke_dict)
+                    self.player.add_pokemon(pokemon)
+                    for attribute, value in poke_dict.items():
+                        print(f"{attribute.replace('_', ' ').title()}: {value}")
+                else:
+                    print("The Pokemon ran away.")           
+            elif choice == "2":
+                print("You have chosen the cowards choice.")
         else:
             print("You searched for a Pokémon, but none were found.")
 
